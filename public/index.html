@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoIA - Gerador de vídeos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111a2c;border-bottom:1px solid #26334b}
+.logo{font-size:27px;font-weight:bold;color:#65a8ff}
+main{max-width:850px;margin:35px auto;padding:20px}
+h1{font-size:34px}
+p{color:#aab6cc}
+.card{background:#141e32;padding:22px;border-radius:16px;margin-top:25px}
+label{display:block;margin:15px 0 8px}
+input,select{width:100%;padding:14px;border-radius:9px;border:1px solid #34435e;background:#0b1425;color:white}
+button{width:100%;padding:15px;margin-top:22px;border:0;border-radius:9px;background:#2878ef;color:white;font-size:16px;font-weight:bold}
+#resultado{margin-top:20px;color:#75b4ff}
+</style>
+</head>
+<body>
+<header><div class="logo">▶ VideoIA</div></header>
+<main>
+<h1>Crie vídeos com inteligência artificial</h1>
+<p>Transforme suas ideias em vídeos animados.</p>
+<div class="card">
+<label>Qual vídeo você quer criar?</label>
+<input id="tema" placeholder="Ex: E se você tivesse o QI de Einstein?">
+<label>Estilo do vídeo</label>
+<select id="estilo">
+<option>Animação</option>
+<option>Documentário</option>
+<option>Realista</option>
+<option>Educativo</option>
+</select>
+<label>Duração</label>
+<select id="duracao">
+<option value="60">1 minuto</option>
+<option value="180">3 minutos</option>
+<option value="360" selected>6 minutos</option>
+<option value="600">10 minutos</option>
+</select>
+<button onclick="criar()">Criar meu vídeo</button>
+<div id="resultado"></div>
+</div>
+</main>
+<script>
+async function criar(){
+const tema=document.getElementById("tema").value.trim();
+const resultado=document.getElementById("resultado");
+if(!tema){resultado.textContent="Digite o tema do vídeo.";return;}
+resultado.textContent="Solicitação recebida! A geração por IA será conectada na próxima etapa.";
+}
+</script>
+</body>
+</html>
+  
